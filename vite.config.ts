@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/fusiondelmar/',
+    base: '/Fusion-del-Mar/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
