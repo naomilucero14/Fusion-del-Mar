@@ -1,4 +1,5 @@
 import { MenuItem, ServicePillar, Testimonial } from '../types';
+import { assetUrl } from '../utils/assetUrl';
 
 export const BRAND_INFO = {
   name: 'FUSIÓN DEL MAR',
@@ -14,8 +15,8 @@ export const BRAND_INFO = {
   facebookUrl: 'https://www.facebook.com/fusiondelmarbq/',
   hours: 'Jueves a Domingo: 11:00 AM - 9:00 PM (Pedidos de celebración con 24h a 48h de anticipación)',
   coverage: 'Barranquilla, Puerto Colombia y Área Metropolitana (Entrega térmica programada)',
-  logoUrl: '/assets/aistudio/597f08fe-9f71-4580-a475-f9403d202ac0_494a408d.jpg',
-  paletteBannerUrl: '/assets/aistudio/Identidad_marina_en_dorado_y_azul_239fbbdb.png',
+  logoUrl: assetUrl('/assets/aistudio/597f08fe-9f71-4580-a475-f9403d202ac0_494a408d.jpg'),
+  paletteBannerUrl: assetUrl('/assets/aistudio/Identidad_marina_en_dorado_y_azul_239fbbdb.png'),
 };
 
 export const formatPriceCOP = (price: number): string => {
@@ -57,7 +58,7 @@ export const BRAND_TERRITORIES = [
   },
 ];
 
-export const SERVICES_PORTFOLIO: ServicePillar[] = [
+const RAW_SERVICES_PORTFOLIO: ServicePillar[] = [
   {
     number: '01',
     title: 'MARISCOS',
@@ -102,7 +103,12 @@ export const SERVICES_PORTFOLIO: ServicePillar[] = [
   },
 ];
 
-export const MENU_ITEMS: MenuItem[] = [
+export const SERVICES_PORTFOLIO: ServicePillar[] = RAW_SERVICES_PORTFOLIO.map((service) => ({
+  ...service,
+  image: assetUrl(service.image),
+}));
+
+const RAW_MENU_ITEMS: MenuItem[] = [
   // Entradas
   {
     id: 'ent-01',
@@ -795,6 +801,11 @@ export const MENU_ITEMS: MenuItem[] = [
     tags: ['Bebida Alcohólica', 'Para Brindar', '1 Litro'],
   },
 ];
+
+export const MENU_ITEMS: MenuItem[] = RAW_MENU_ITEMS.map((item) => ({
+  ...item,
+  image: assetUrl(item.image),
+}));
 
 export const TESTIMONIALS: Testimonial[] = [
   {

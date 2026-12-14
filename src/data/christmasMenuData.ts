@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export interface BrochurePage {
   id: string;
   title: string;
@@ -16,12 +18,12 @@ export interface ChristmasCombo {
 }
 
 export const CHRISTMAS_DISH_IMAGES = {
-  picada: '/images/navidad_picada_mar_1795699012607.jpg',
-  cevicheCoctel: '/images/navidad_ceviche_coctel_1795699011314.jpg',
-  cerdoFestivo: '/images/navidad_cerdo_festivo_1795699013842.jpg',
-  comboNovena: '/images/navidad_combo_novena_1795699755833.jpg',
-  cenaFamiliar: '/images/navidad_combo_familiar_1795699014650.jpg',
-  comboEmpresarial: '/images/navidad_combo_empresarial_gourmet_1795710760428.jpg',
+  picada: assetUrl('/images/navidad_picada_mar_1795699012607.jpg'),
+  cevicheCoctel: assetUrl('/images/navidad_ceviche_coctel_1795699011314.jpg'),
+  cerdoFestivo: assetUrl('/images/navidad_cerdo_festivo_1795699013842.jpg'),
+  comboNovena: assetUrl('/images/navidad_combo_novena_1795699755833.jpg'),
+  cenaFamiliar: assetUrl('/images/navidad_combo_familiar_1795699014650.jpg'),
+  comboEmpresarial: assetUrl('/images/navidad_combo_empresarial_gourmet_1795710760428.jpg'),
 };
 
 export const CHRISTMAS_BROCHURE_PAGES: BrochurePage[] = [
@@ -29,31 +31,31 @@ export const CHRISTMAS_BROCHURE_PAGES: BrochurePage[] = [
     id: 'portada',
     title: 'Portada · Especial Navidad y Fin de Año 2026',
     subtitle: 'El sabor fresco del mar y los clásicos navideños en Barranquilla',
-    image: '/images/portada_navidad_cerdo_horneado_1797267738643.jpg',
+    image: assetUrl('/images/portada_navidad_cerdo_horneado_1797267738643.jpg'),
   },
   {
     id: 'picar',
     title: 'Para Picar y Compartir · Ceviches y Cócteles',
     subtitle: 'El sabor perfecto para tus novenas, reuniones y celebraciones',
-    image: '/assets/aistudio/Men__festivo_de_sabores_del_mar_505b796d.png',
+    image: assetUrl('/assets/aistudio/Men__festivo_de_sabores_del_mar_505b796d.png'),
   },
   {
     id: 'cerdo',
     title: 'Cenas Navideñas · Cerdo Festivo Horneado',
     subtitle: 'Platos fuertes para celebrar y compartir alrededor de la mesa',
-    image: '/images/cena_navidena_cerdo_gourmet_1795711120982.jpg',
+    image: assetUrl('/images/cena_navidena_cerdo_gourmet_1795711120982.jpg'),
   },
   {
     id: 'combos',
     title: 'Combos Todo en Uno · Los Favoritos',
     subtitle: 'Todo lo que necesitas para celebrar, compartir y disfrutar sin complicaciones',
-    image: '/images/combos_navidenos_gourmet_pro_v3.jpg',
+    image: assetUrl('/images/combos_navidenos_gourmet_pro_v3.jpg'),
   },
   {
     id: 'reservas',
     title: 'Información y Reservas',
     subtitle: 'Anticipación, cierres de agenda navideña, pagos y empaque',
-    image: '/assets/aistudio/Informaci_n_y_Reservas_Fusi_n_del_Mar_e91094ce.png',
+    image: assetUrl('/assets/aistudio/Informaci_n_y_Reservas_Fusi_n_del_Mar_e91094ce.png'),
   },
 ];
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Package, Clock, Sparkles, ChefHat, HeartHandshake } from 'lucide-react';
 import { PACKAGING_BENEFITS, BRAND_INFO } from '../data/brandData';
+import { assetUrl } from '../utils/assetUrl';
 
 export const DarkKitchenDifference: React.FC = () => {
   const steps = [
@@ -118,7 +119,7 @@ export const DarkKitchenDifference: React.FC = () => {
             <div className="lg:col-span-6">
               <div className="relative rounded-2xl overflow-hidden border border-[#C9973D]/40 shadow-xl aspect-[4/3] bg-[#071524]">
                 <img
-                  src="/images/cena_completa_compartir_1793893279534.jpg"
+                  src={assetUrl('/images/cena_completa_compartir_1793893279534.jpg')}
                   alt="Empaque de lujo con cajas negras y sello dorado Fusión del Mar"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"

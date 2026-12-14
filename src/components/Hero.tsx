@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ShieldCheck, Flame, Clock, Award } from 'lucide-react';
 import { BRAND_INFO } from '../data/brandData';
+import { assetUrl } from '../utils/assetUrl';
 
 interface HeroProps {
   onOpenQuoter: () => void;
@@ -106,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Outer Golden Hairline Frame */}
               <div className="relative rounded-2xl overflow-hidden border border-[#C9973D]/40 bg-[#0B1F33]/80 shadow-2xl shadow-black/80 aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3]">
                 <img
-                  src="/images/hero_seafood_banquet_1793893276945.jpg"
+                  src={assetUrl('/images/hero_seafood_banquet_1793893276945.jpg')}
                   alt="Banquete de mariscos ecuatorianos para celebración Fusión del Mar"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
