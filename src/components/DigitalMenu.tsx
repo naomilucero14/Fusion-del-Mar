@@ -80,12 +80,8 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
 
   const matchesSearch = (item: MenuItem): boolean => {
     if (queryTerms.length === 0) return true;
-    const originText = item.origin === 'ecuador' ? 'ecuador ecuatoriano ecuatoriana' : 'colombia colombiano colombiana caribe';
-    const optionsText = item.options ? item.options.join(' ') : '';
-    const haystack = normalizeText(
-      `${item.name} ${item.description} ${item.categoryLabel} ${item.tags.join(' ')} ${optionsText} ${originText}`
-    );
-    return queryTerms.every((term) => haystack.includes(term));
+    const normalizedTitle = normalizeText(item.name);
+    return queryTerms.every((term) => normalizedTitle.includes(term));
   };
 
   const allSearchMatches = queryTerms.length > 0 ? MENU_ITEMS.filter(matchesSearch) : MENU_ITEMS;
@@ -137,7 +133,7 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Buscar platos, secos, arroces, mariscos, bebidas..."
+                placeholder="Buscar plato por nombre (ej. seco, arroz, ceviche, caldo...)"
                 className="w-full pl-11 pr-11 py-3 sm:py-3.5 text-sm text-[#F5EBDD] placeholder:text-[#F5EBDD]/45 bg-[#0B1F33]/80 border border-white/15 hover:border-[#C9973D]/40 focus:border-[#C9973D] focus:outline-none focus:ring-2 focus:ring-[#C9973D]/30 rounded-xl transition-all shadow-lg shadow-black/40"
               />
               {searchQuery && (
