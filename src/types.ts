@@ -1,14 +1,16 @@
 export interface MenuItem {
   id: string;
   name: string;
-  category: 'desayunos' | 'sopas' | 'ceviches' | 'sangos' | 'mariscos' | 'carnes' | 'entradas' | 'cenas_completas' | 'acompanamientos' | 'bebidas';
+  category: 'desayunos' | 'sopas' | 'ceviches' | 'sangos' | 'arroces' | 'mariscos' | 'carnes' | 'entradas' | 'cenas_completas' | 'acompanamientos' | 'bebidas';
   categoryLabel: string;
+  origin: 'ecuador' | 'colombia';
   description: string;
   serves: string;
   price: number;
   highlight?: string;
   image: string;
   tags: string[];
+  options?: string[];
 }
 
 export interface ServicePillar {

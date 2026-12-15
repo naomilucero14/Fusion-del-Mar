@@ -43,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({
                 </span>
               </h1>
               <p className="text-lg sm:text-xl text-[#F5EBDD]/90 font-sans font-light leading-relaxed max-w-2xl pt-2">
-                Auténtica sazón ecuatoriana y del mar en Barranquilla. Celebra tú, nosotros cocinamos.
+                Auténtica fusión gastronómica ecuatoriana y del Caribe colombiano en Barranquilla. Celebra tú, nosotros cocinamos.
               </p>
             </div>
 

@@ -1,5 +1,6 @@
 import { MenuItem, ServicePillar, Testimonial } from '../types';
 import { assetUrl } from '../utils/assetUrl';
+import { BALANCED_EXPANSION_ITEMS } from './balancedExpansionItems';
 
 export const BRAND_INFO = {
   name: 'FUSIÓN DEL MAR',
@@ -7,10 +8,10 @@ export const BRAND_INFO = {
   city: 'Barranquilla',
   department: 'Atlántico, Colombia',
   locationLabel: 'Barranquilla, Colombia',
-  concept: 'Una cocina oculta con presencia de restaurante en Barranquilla: sabor ecuatoriano y del mar, mariscos frescos y el cuidado de una mesa de celebración.',
+  concept: 'Una cocina oculta con presencia de restaurante en Barranquilla: auténtica fusión gastronómica ecuatoriana y del Caribe colombiano, mariscos frescos y el cuidado de una mesa de celebración.',
   since: 'Since 2017',
-  phone: '+57 310 319 0342',
-  whatsappUrl: 'https://wa.me/573103190342',
+  phone: '+57 310 316 2930',
+  whatsappUrl: 'https://wa.me/573103162930',
   instagramUrl: 'https://www.instagram.com/fusiondelmarbaq1/',
   facebookUrl: 'https://www.facebook.com/fusiondelmarbq/',
   hours: 'Jueves a Domingo: 11:00 AM - 9:00 PM (Pedidos de celebración con 24h a 48h de anticipación)',
@@ -46,9 +47,9 @@ export const BRAND_TERRITORIES = [
   },
   {
     pillar: 'SAZÓN',
-    title: 'Cocina Ecuatoriana y Marina',
-    description: 'Tradición heredada con identidad propia. Recetas de Esmeraldas y Manabí reinterpretadas con la calidez y el mimo del hogar.',
-    detail: 'Base de verde majado · Coco fresco rallado · Salprieta casera',
+    title: 'Fusión Ecuatoriana y Caribe Colombiano',
+    description: 'Tradición heredada con identidad propia. Recetas del Pacífico ecuatoriano y del Caribe colombiano unidas en una sola mesa con la calidez y el mimo del hogar.',
+    detail: 'Verde majado y salprieta · Coco titoté y suero costeño · Sazón artesanal',
   },
   {
     pillar: 'CELEBRAR',
@@ -108,7 +109,7 @@ export const SERVICES_PORTFOLIO: ServicePillar[] = RAW_SERVICES_PORTFOLIO.map((s
   image: assetUrl(service.image),
 }));
 
-const RAW_MENU_ITEMS: MenuItem[] = [
+const RAW_MENU_ITEMS: Omit<MenuItem, 'origin'>[] = [
   // Entradas
   {
     id: 'ent-01',
@@ -143,6 +144,41 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     highlight: 'El Favorito Criollo',
     image: '/images/sandwich_pernil_ecuatoriano_1793895968186.jpg',
     tags: ['Pernil Horneado', 'Cuero Crocante', 'Sándwich Clásico'],
+  },
+  {
+    id: 'ent-04',
+    name: 'Carimañolas Costeñas Rellenas con Suero Artesanal',
+    category: 'entradas',
+    categoryLabel: 'Entradas',
+    description: 'Crujientes carimañolas de yuca fresca molida rellenas de carne molida criolla sazonada o queso costeño fundido, acompañadas de suero costeño espeso y ají picante casero.',
+    serves: 'Para 2 personas (6 unidades)',
+    price: 20000,
+    highlight: 'Clásico del Caribe',
+    image: '/images/carimanolas_costenas_suero_1797277778737.jpg',
+    tags: ['Yuca Crocante', 'Suero Costeño', 'Caribe Colombiano'],
+  },
+  {
+    id: 'ent-05',
+    name: 'Empanadas Costeñas de Maíz Amarillo con Suero y Ají',
+    category: 'entradas',
+    categoryLabel: 'Entradas',
+    description: 'Masa dorada y extracrocante de maíz amarillo rellena de carne desmechada con hogao criollo y papa sazonada. Servidas con suero costeño, ají de cilantro y gajos de limón.',
+    serves: 'Para 2 personas (6 unidades)',
+    price: 18000,
+    image: '/images/empanadas_costenas_suero_aji_1797277782205.jpg',
+    tags: ['Maíz Crocante', 'Con Suero y Ají', 'Caribe Colombiano'],
+  },
+  {
+    id: 'ent-06',
+    name: 'Patacón Pisao Costeño con Carne Desmechada, Hogao y Queso',
+    category: 'entradas',
+    categoryLabel: 'Entradas',
+    description: 'Patacón grande dorado y crujiente coronado con carne desmechada jugosa en hogao de tomate y cebolla, abundante queso costeño rallado, aguacate fresco y hilo de suero artesanal.',
+    serves: 'Para 1 a 2 personas (Abundante)',
+    price: 24000,
+    highlight: 'Favorito Costeño',
+    image: '/images/patacon_pisao_hogao_queso_1797277782327.jpg',
+    tags: ['Patacón Pisao', 'Queso Costeño', 'Caribe Colombiano'],
   },
 
   // Desayunos Tradicionales
@@ -215,6 +251,52 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     image: '/images/tortillas_verde_queso_1794495194688.jpg',
     tags: ['Tortillas de Verde', 'Salprieta Manaba', 'Queso Fundido'],
   },
+  {
+    id: 'des-07',
+    name: 'Arepa de Huevo Costeña Tradicional con Carne y Suero',
+    category: 'desayunos',
+    categoryLabel: 'Desayunos',
+    description: 'Auténtica arepa de maíz amarillo frita al momento, inflada y dorada, rellena con huevo entero tierno y carne molida criolla sazonada. Acompañada de suero costeño, ají dulce y café negro.',
+    serves: '1 persona (2 unidades grandes)',
+    price: 20000,
+    highlight: 'Joya del Atlántico',
+    image: '/images/arepa_huevo_costena_suero_1797277805835.jpg',
+    tags: ['Arepa de Huevo', 'Suero Costeño', 'Caribe Colombiano'],
+  },
+  {
+    id: 'des-08',
+    name: 'Cabeza de Gato Costeña con Chicharrón, Queso y Huevo',
+    category: 'desayunos',
+    categoryLabel: 'Desayunos',
+    description: 'Tradicional majado tibio de plátano verde y guineo con sofrito de cebolla, tomate y mantequilla, coronado con chicharrón carnudo crocante, queso costeño rallado, huevo frito y suero.',
+    serves: '1 persona (Desayuno abundante)',
+    price: 24000,
+    highlight: 'Tradición Costeña',
+    image: '/images/cabeza_gato_costena_chicharron_1797277806496.jpg',
+    tags: ['Cabeza de Gato', 'Chicharrón', 'Caribe Colombiano'],
+  },
+  {
+    id: 'des-09',
+    name: 'Cayeye de Guineo Verde con Queso Costeño y Hogao',
+    category: 'desayunos',
+    categoryLabel: 'Desayunos',
+    description: 'Puré suave y aromático de guineo verde majado en mantequilla artesanal con abundante queso costeño derretido, hogao criollo de tomate y cebolla larga, huevo frito y aguacate.',
+    serves: '1 persona',
+    price: 22000,
+    image: '/images/cayeye_guineo_queso_hogao_1797277810305.jpg',
+    tags: ['Cayeye Samario', 'Queso Costeño', 'Caribe Colombiano'],
+  },
+  {
+    id: 'des-10',
+    name: 'Desayuno Barranquillero de Bollos, Queso Asado y Pericos',
+    category: 'desayunos',
+    categoryLabel: 'Desayunos',
+    description: 'Combinación tradicional de bollo limpio y bollo de mazorca recién calentados, láminas doradas de queso costeño asado a la plancha, huevos pericos jugosos, suero costeño y café de olla.',
+    serves: '1 persona (Desayuno completo)',
+    price: 23000,
+    image: '/images/bollo_mazorca_queso_pericos_1797277810474.jpg',
+    tags: ['Bollo y Queso', 'Huevos Pericos', 'Caribe Colombiano'],
+  },
 
   // Sopas
   {
@@ -228,6 +310,41 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     highlight: 'Sopa Insignia',
     image: '/images/encebollado_albacora_tradicional_1793894988469.jpg',
     tags: ['Albacora Fresca', 'Chifles y Tostado', 'Sopa Costera'],
+  },
+  {
+    id: 'sop-02',
+    name: 'Mote de Queso Costeño Tradicional con Ñame y Hogao',
+    category: 'sopas',
+    categoryLabel: 'Sopas',
+    description: 'Sopa cremosa insignia del Caribe colombiano preparada con ñame espino cocido a fuego lento, abundantes cubos de queso costeño, sofrito de ajo, cebolla y hojas de bleo. Servida con arroz blanco y suero costeño.',
+    serves: '1 persona (Plato hondo generoso)',
+    price: 28000,
+    highlight: 'Insignia Costeña',
+    image: '/images/mote_queso_costeno_name_1797277782398.jpg',
+    tags: ['Ñame y Queso Costeño', 'Suero Artesanal', 'Caribe Colombiano'],
+  },
+  {
+    id: 'sop-03',
+    name: 'Sancocho de Pescado Costeño en Leche de Coco',
+    category: 'sopas',
+    categoryLabel: 'Sopas',
+    description: 'Caldo aromático del Caribe con postas frescas de pargo o sierra cocidas en leche de coco natural, yuca harinosa, ñame, plátano verde, mazorca tierna y cilantro cimarrón. Acompañado de arroz al coco y aguacate.',
+    serves: '1 persona (Muy abundante)',
+    price: 36000,
+    highlight: 'Sabor de Playa',
+    image: '/images/sancocho_pescado_coco_caribe_1797277783070.jpg',
+    tags: ['Leche de Coco', 'Pesca Fresca', 'Caribe Colombiano'],
+  },
+  {
+    id: 'sop-04',
+    name: 'Sancocho Trifásico Barranquillero de Res, Cerdo y Pollo',
+    category: 'sopas',
+    categoryLabel: 'Sopas',
+    description: 'Clásico sancocho festivo cocido lentamente con costilla de res, tocino de cerdo y presas de pollo criollo, acompañado de yuca, ñame, mazorca, plátano, arroz blanco y tajada de aguacate.',
+    serves: '1 persona (Plato hondo festivo)',
+    price: 34000,
+    image: '/images/sancocho_trifasico_barranquillero_1797277783272.jpg',
+    tags: ['Trifásico', 'Receta Barranquillera', 'Caribe Colombiano'],
   },
 
   // Ceviches
@@ -312,6 +429,30 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     price: 38000,
     image: '/images/ceviche_pulpo_calamar_1794499032866.jpg',
     tags: ['Pulpo Tierno', 'Calamar', 'Aceite de Oliva'],
+  },
+  {
+    id: 'cev-07',
+    name: 'Cóctel de Camarón Cartagenero en Salsa Rosada Artesanal',
+    category: 'ceviches',
+    categoryLabel: 'Ceviches',
+    description: 'Generosa copa fría de camarones rosados frescos bañados en nuestra salsa rosada cartagenera artesanal con toque de limón criollo, ajo suave, cebolla morada picada y cilantro. Servido con galletas de soda y aguacate.',
+    serves: '1 persona (340g)',
+    price: 36000,
+    highlight: 'Clásico Cartagenero',
+    image: '/images/coctel_camaron_cartagenero_copa_1797277811216.jpg',
+    tags: ['Cóctel Cartagenero', 'Salsa Rosada', 'Caribe Colombiano'],
+  },
+  {
+    id: 'cev-08',
+    name: 'Ceviche Caribeño de Pescado y Camarón con Mango Biche',
+    category: 'ceviches',
+    categoryLabel: 'Ceviches',
+    description: 'Fusión refrescante de cubos de pesca blanca y camarones curados al limón con julianas crocantes de mango biche, cebolla morada, cilantro, ají dulce costeño y chips de plátano verde.',
+    serves: '1 persona (340g)',
+    price: 39000,
+    highlight: 'Fusión Tropical',
+    image: '/images/ceviche_caribeno_mango_biche_1797277810649.jpg',
+    tags: ['Mango Biche', 'Ají Dulce Costeño', 'Caribe Colombiano'],
   },
 
   // Sangos Tradicionales de Plátano Verde y Maní
@@ -459,6 +600,65 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     image: '/images/cazuela_marinera_ecuatoriana_1794008079680.jpg',
     tags: ['Tradición Costera', 'Horno de Leña', 'Mariscos'],
   },
+  {
+    id: 'mar-col-01',
+    name: 'Pargo Rojo Frito a la Cartagenera con Arroz de Coco Titoté',
+    category: 'mariscos',
+    categoryLabel: 'Mariscos',
+    description: 'Pargo rojo entero fresco frito hasta lograr piel dorada y crujiente con carne blanca jugosa. Acompañado de arroz de coco titoté con uvas pasas, patacones crocantes, ensalada de aguacate y limón.',
+    serves: '1 persona (Pieza entera 500g)',
+    price: 54000,
+    highlight: 'Reina del Caribe',
+    image: '/images/pargo_rojo_cartagenero_titote_1797277834884.jpg',
+    tags: ['Pargo Rojo Entero', 'Arroz con Coco', 'Caribe Colombiano'],
+  },
+  {
+    id: 'mar-col-02',
+    name: 'Mojarra Frita Costeña con Arroz de Coco y Suero',
+    category: 'mariscos',
+    categoryLabel: 'Mariscos',
+    description: 'Mojarra entera marinada con ajo criollo, limón y sal marina, frita al punto extracrocante. Servida con arroz de coco tradicional, patacones dorados, ensalada fresca y suero costeño.',
+    serves: '1 persona (Pieza entera grande)',
+    price: 42000,
+    highlight: 'Favorito Barranquillero',
+    image: '/images/mojarra_frita_costena_coco_1797277834873.jpg',
+    tags: ['Mojarra Crocante', 'Arroz de Coco', 'Caribe Colombiano'],
+  },
+  {
+    id: 'mar-col-03',
+    name: 'Arroz de Lisa Barranquillero con Yuca y Suero Costeño',
+    category: 'mariscos',
+    categoryLabel: 'Mariscos',
+    description: 'Auténtico arroz barranquillero preparado con lisa ahumada desmenuzada, refrito de ají dulce, cebollín y comino, servido con yuca cocida suave, bollo limpio, suero costeño y tajadas de aguacate.',
+    serves: '1 persona (Porción generosa)',
+    price: 36000,
+    highlight: 'Orgullo de Barranquilla',
+    image: '/images/arroz_lisa_barranquillero_yuca_1797277836475.jpg',
+    tags: ['Arroz de Lisa', 'Suero y Yuca', 'Caribe Colombiano'],
+  },
+  {
+    id: 'mar-col-04',
+    name: 'Cazuela de Mariscos a la Cartagenera en Leche de Coco',
+    category: 'mariscos',
+    categoryLabel: 'Mariscos',
+    description: 'Cazuela cremosa y aromática cocida en leche de coco natural, vino blanco y fondo marino con camarones, calamares, pulpo, mejillones y pesca blanca. Servida con arroz de coco titoté y patacones.',
+    serves: '1 a 2 personas (Plato hondo VIP)',
+    price: 52000,
+    highlight: 'Especialidad Cartagenera',
+    image: '/images/cazuela_mariscos_cartagenera_coco_1797277836329.jpg',
+    tags: ['Cazuela en Coco', 'Mariscos Mixtos', 'Caribe Colombiano'],
+  },
+  {
+    id: 'mar-col-05',
+    name: 'Sierra en Posta Frita con Arroz de Coco Titoté y Patacones',
+    category: 'mariscos',
+    categoryLabel: 'Mariscos',
+    description: 'Posta gruesa y jugosa de pescado sierra del Caribe dorada con corteza crocante, servida con arroz de coco titoté, patacones dorados, ensalada fresca con aguacate y limón criollo.',
+    serves: '1 persona (Posta 350g)',
+    price: 46000,
+    image: '/images/sierra_posta_frita_caribe_1797277838532.jpg',
+    tags: ['Posta de Sierra', 'Arroz Titoté', 'Caribe Colombiano'],
+  },
 
   // Carnes y Platos Criollos (Pernil, Lomo de Cerdo, Guatita, Fritada, Horneado, Secos)
   {
@@ -542,6 +742,53 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     highlight: 'Carne Suave y Jugosa',
     image: '/images/seco_carne_res_ecuatoriano_1794009418612.jpg',
     tags: ['Carne Tierna', 'Arroz Amarillo', 'Estofado Criollo'],
+  },
+  {
+    id: 'car-col-01',
+    name: 'Posta Negra Cartagenera en Salsa de Panela y Tamarindo',
+    category: 'carnes',
+    categoryLabel: 'Carnes',
+    description: 'Emblemática punta de anca sellada y braseada lentamente durante horas en salsa oscura y brillante de panela caramelizada, tamarindo, especias dulces y vino tinto. Servida con arroz de coco titoté y plátano en tentación.',
+    serves: '1 persona (Porción de gala)',
+    price: 46000,
+    highlight: 'Joya de Cartagena',
+    image: '/images/posta_negra_cartagenera_salsa_1797277839135.jpg',
+    tags: ['Posta Negra', 'Salsa de Panela', 'Caribe Colombiano'],
+  },
+  {
+    id: 'car-col-02',
+    name: 'Chicharrón Carnudo Costeño con Bollo Limpio y Suero',
+    category: 'carnes',
+    categoryLabel: 'Carnes',
+    description: 'Barriga de cerdo carnuda marinada en cítricos y ajo, frita hasta lograr cuero crocante reventado y carne jugosa. Acompañada de bollo limpio, yuca cocida, suero costeño, aguacate y limón.',
+    serves: '1 a 2 personas (380g)',
+    price: 38000,
+    highlight: 'Extracrocante',
+    image: '/images/chicharron_carnudo_bollo_suero_1797277865181.jpg',
+    tags: ['Chicharrón Carnudo', 'Bollo y Suero', 'Caribe Colombiano'],
+  },
+  {
+    id: 'car-col-03',
+    name: 'Costillas de Cerdo en Salsa de Tamarindo y Corozo',
+    category: 'carnes',
+    categoryLabel: 'Carnes',
+    description: 'Costillas de cerdo cocidas a fuego lento hasta desprenderse del hueso, glaseadas en nuestra salsa agridulce artesanal de tamarindo y corozo del Caribe. Servidas con papas criollas y patacones.',
+    serves: '1 persona (400g)',
+    price: 44000,
+    highlight: 'Glaseado Caribeño',
+    image: '/images/costillas_cerdo_tamarindo_corozo_1797277866686.jpg',
+    tags: ['Costillas BBQ Caribe', 'Salsa de Corozo', 'Caribe Colombiano'],
+  },
+  {
+    id: 'car-col-04',
+    name: 'Sobrebarriga en Salsa Criolla Costeña con Yuca y Arroz de Coco',
+    category: 'carnes',
+    categoryLabel: 'Carnes',
+    description: 'Corte tierno de sobrebarriga braseada lentamente y bañada en abundante salsa criolla de tomate maduro, cebolla, ají dulce y cilantro. Acompañada de yuca cocida, arroz de coco y aguacate.',
+    serves: '1 persona (Abundante)',
+    price: 39000,
+    image: '/images/sobrebarriga_criolla_costena_yuca_1797277866159.jpg',
+    tags: ['Sobrebarriga Criolla', 'Yuca y Arroz', 'Caribe Colombiano'],
   },
 
   // Cenas Completas (Combos para Compartir, 1 persona, 2 personas, banquetes familiares y carnes por libra)
@@ -765,6 +1012,40 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     image: '/images/papas_francesas_ketchup_1794249198698.jpg',
     tags: ['Papas Francesas', 'Crocantes', 'Acompañamiento'],
   },
+  {
+    id: 'aco-13',
+    name: 'Arroz de Coco Titoté Tradicional con Uvas Pasas',
+    category: 'acompanamientos',
+    categoryLabel: 'Acompañamientos',
+    description: 'Auténtico arroz costeño cocido lentamente en la primera leche de coco caramelizada (titoté), con notas dulces y saladas perfectamente equilibradas y uvas pasas jugosas.',
+    serves: '2 personas (Porción generosa)',
+    price: 12000,
+    highlight: 'Clásico Costeño',
+    image: '/images/arroz_coco_titote_pasas_1797277868615.jpg',
+    tags: ['Arroz de Coco', 'Titoté Natural', 'Caribe Colombiano'],
+  },
+  {
+    id: 'aco-14',
+    name: 'Suero Costeño Artesanal con Bollo de Yuca y Queso',
+    category: 'acompanamientos',
+    categoryLabel: 'Acompañamientos',
+    description: 'Dúo inseparable de la mesa costeña: porción generosa de suero atollabuey espeso y cremoso acompañado de bollo de yuca tibio en rodajas y cubos de queso costeño fresco.',
+    serves: '2 personas',
+    price: 11000,
+    image: '/images/suero_costeno_bollo_yuca_1797277869010.jpg',
+    tags: ['Suero Costeño', 'Bollo de Yuca', 'Caribe Colombiano'],
+  },
+  {
+    id: 'aco-15',
+    name: 'Tajadas de Plátano Maduro en Tentación',
+    category: 'acompanamientos',
+    categoryLabel: 'Acompañamientos',
+    description: 'Plátanos maduros glaseados lentamente en melado de panela, astillas de canela, clavos de olor y mantequilla hasta quedar caramelizados y brillantes.',
+    serves: '2 personas',
+    price: 12000,
+    image: '/images/platano_maduro_tentacion_caribe_1797277870882.jpg',
+    tags: ['Plátano en Tentación', 'Canela y Panela', 'Caribe Colombiano'],
+  },
 
   // Bebidas
   {
@@ -800,9 +1081,130 @@ const RAW_MENU_ITEMS: MenuItem[] = [
     image: '/images/sangria_frutos_rojos_1794008096374.jpg',
     tags: ['Bebida Alcohólica', 'Para Brindar', '1 Litro'],
   },
+  {
+    id: 'beb-04',
+    name: 'Jugo de Corozo Costeño Artesanal (1 Litro)',
+    category: 'bebidas',
+    categoryLabel: 'Bebidas',
+    description: 'Auténtica reducción natural de corozo fresco del Caribe colombiano, de color rubí intenso, sabor agridulce vibrante y servida bien fría. El maridaje ideal para pescados y carnes.',
+    serves: 'Para 4 a 5 vasos',
+    price: 16000,
+    highlight: 'Clásico del Caribe',
+    image: '/images/jugo_corozo_costeno_fresco_1797277933028.jpg',
+    tags: ['Corozo Natural', 'Refrescante', '1 Litro'],
+  },
+  {
+    id: 'beb-05',
+    name: 'Limonada Cerezada Frappé (1 Litro)',
+    category: 'bebidas',
+    categoryLabel: 'Bebidas',
+    description: 'Limón criollo recién exprimido licuado a punto frappé con cerezas jugosas y hielo picado fino. Dulce, ácida y sumamente refrescante.',
+    serves: 'Para 4 a 5 vasos',
+    price: 17000,
+    highlight: 'Muy Pedida',
+    image: '/images/limonada_cerezada_frappe_gourmet_1797277933702.jpg',
+    tags: ['Frappé', 'Limón y Cereza', '1 Litro'],
+  },
+  {
+    id: 'beb-06',
+    name: 'Limonada de Hierbabuena y Limón Criollo (1 Litro)',
+    category: 'bebidas',
+    categoryLabel: 'Bebidas',
+    description: 'Hojas frescas de hierbabuena trituradas con jugo de limón criollo natural y hielo frappé. Aromática, ligera y perfecta para acompañar mariscos.',
+    serves: 'Para 4 a 5 vasos',
+    price: 15000,
+    image: '/images/limonada_hierbabuena_criolla_1797277934861.jpg',
+    tags: ['Hierbabuena Fresca', 'Cítrica', '1 Litro'],
+  },
+  {
+    id: 'beb-07',
+    name: 'Jugo Natural de Lulo / Naranjilla Fusión (1 Litro)',
+    category: 'bebidas',
+    categoryLabel: 'Bebidas',
+    description: 'El puente perfecto entre Ecuador y Colombia: pulpa 100% fresca de lulo (naranjilla) licuada al momento con notas cítricas vibrantes y espuma natural.',
+    serves: 'Para 4 a 5 vasos',
+    price: 17000,
+    highlight: 'Símbolo Fusión',
+    image: '/images/jugo_lulo_naranjilla_fusion_1797277934841.jpg',
+    tags: ['Lulo / Naranjilla', 'Fruta Natural', '1 Litro'],
+  },
+  {
+    id: 'beb-08',
+    name: 'Jugo de Tamarindo Costeño con Limón (1 Litro)',
+    category: 'bebidas',
+    categoryLabel: 'Bebidas',
+    description: 'Pulpa natural de tamarindo artesanal equilibrada con toque de panela y gotas de limón criollo. Intenso, refrescante y tradicional de la costa.',
+    serves: 'Para 4 a 5 vasos',
+    price: 16000,
+    image: '/images/jugo_tamarindo_costeno_frio_1797277935840.jpg',
+    tags: ['Tamarindo Natural', 'Agridulce', '1 Litro'],
+  },
+  {
+    id: 'beb-09',
+    name: 'Agua de Panela Fría con Limón Criollo (1 Litro)',
+    category: 'bebidas',
+    categoryLabel: 'Bebidas',
+    description: 'Infusión artesanal de panela orgánica enfriada con abundante hielo y jugo de limones criollos recién exprimidos. Tradición refrescante en cada sorbo.',
+    serves: 'Para 4 a 5 vasos',
+    price: 14000,
+    image: '/images/aguapanela_fria_limon_criollo_1797277935643.jpg',
+    tags: ['Panela Artesanal', 'Con Limón', '1 Litro'],
+  },
 ];
 
-export const MENU_ITEMS: MenuItem[] = RAW_MENU_ITEMS.map((item) => ({
+const COLOMBIA_BASE_ITEM_IDS = new Set([
+  'ent-04', 'ent-05', 'ent-06',
+  'des-07', 'des-08', 'des-09', 'des-10',
+  'sop-02', 'sop-03', 'sop-04',
+  'cev-07', 'cev-08',
+  'mar-col-01', 'mar-col-02', 'mar-col-03', 'mar-col-04', 'mar-col-05',
+  'car-col-01', 'car-col-02', 'car-col-03', 'car-col-04',
+  'aco-11', 'aco-13', 'aco-14', 'aco-15',
+  'beb-02', 'beb-04', 'beb-05', 'beb-06', 'beb-08', 'beb-09',
+]);
+
+const ARROCES_REASSIGN_IDS = new Set([
+  'plt-02',
+  'mar-col-03',
+  'mar-col-06',
+  'mar-col-10',
+  'car-col-08',
+]);
+
+const CATEGORY_ORDER: MenuItem['category'][] = [
+  'entradas',
+  'desayunos',
+  'sopas',
+  'ceviches',
+  'sangos',
+  'arroces',
+  'mariscos',
+  'carnes',
+  'cenas_completas',
+  'acompanamientos',
+  'bebidas',
+];
+
+const ALL_RAW_MENU_ITEMS: MenuItem[] = [
+  ...RAW_MENU_ITEMS.map((item): MenuItem => ({
+    ...item,
+    categoryLabel: item.category === 'sangos' ? 'Sangos y Guisos' : item.categoryLabel,
+    origin: COLOMBIA_BASE_ITEM_IDS.has(item.id) ? 'colombia' : 'ecuador',
+  })),
+  ...BALANCED_EXPANSION_ITEMS,
+].map((item): MenuItem =>
+  ARROCES_REASSIGN_IDS.has(item.id)
+    ? { ...item, category: 'arroces', categoryLabel: 'Arroces' }
+    : item
+);
+
+ALL_RAW_MENU_ITEMS.sort((a, b) => {
+  const catDiff = CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category);
+  if (catDiff !== 0) return catDiff;
+  return 0;
+});
+
+export const MENU_ITEMS: MenuItem[] = ALL_RAW_MENU_ITEMS.map((item) => ({
   ...item,
   image: assetUrl(item.image),
 }));

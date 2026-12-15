@@ -138,7 +138,7 @@ export const RESERVATION_RULES = [
   {
     title: '¿Cómo realizar tu pedido?',
     detail:
-      'Escríbenos a nuestro WhatsApp 310 319 0342 e indícanos el paquete o los platos que deseas, junto con la fecha y hora de entrega.',
+      'Escríbenos a nuestro WhatsApp 310 316 2930 e indícanos el paquete o los platos que deseas, junto con la fecha y hora de entrega.',
   },
   {
     title: 'Anticipación de pedidos',

@@ -1,7 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Plus, Check, Users, Utensils, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Plus, Check, Users, Utensils, Sparkles, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { MenuItem } from '../types';
 import { MENU_ITEMS, formatPriceCOP } from '../data/brandData';
+
+const normalizeText = (value: string): string =>
+  value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 
 interface DigitalMenuProps {
   onAddItem: (item: MenuItem) => void;
@@ -10,6 +16,9 @@ interface DigitalMenuProps {
 
 export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemIds }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedOrigin, setSelectedOrigin] = useState<'all' | 'ecuador' | 'colombia'>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -20,7 +29,8 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
     { id: 'desayunos', label: 'Desayunos' },
     { id: 'sopas', label: 'Sopas' },
     { id: 'ceviches', label: 'Ceviches' },
-    { id: 'sangos', label: 'Sangos' },
+    { id: 'sangos', label: 'Sangos y Guisos' },
+    { id: 'arroces', label: 'Arroces' },
     { id: 'mariscos', label: 'Mariscos' },
     { id: 'carnes', label: 'Carnes' },
     { id: 'cenas_completas', label: 'Cenas Completas' },
@@ -65,9 +75,31 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
     });
   };
 
-  const filteredItems = selectedCategory === 'all'
-    ? MENU_ITEMS
-    : MENU_ITEMS.filter((item) => item.category === selectedCategory);
+  const trimmedQuery = searchQuery.trim();
+  const queryTerms = trimmedQuery ? normalizeText(trimmedQuery).split(/\s+/).filter(Boolean) : [];
+
+  const matchesSearch = (item: MenuItem): boolean => {
+    if (queryTerms.length === 0) return true;
+    const originText = item.origin === 'ecuador' ? 'ecuador ecuatoriano ecuatoriana' : 'colombia colombiano colombiana caribe';
+    const optionsText = item.options ? item.options.join(' ') : '';
+    const haystack = normalizeText(
+      `${item.name} ${item.description} ${item.categoryLabel} ${item.tags.join(' ')} ${optionsText} ${originText}`
+    );
+    return queryTerms.every((term) => haystack.includes(term));
+  };
+
+  const allSearchMatches = queryTerms.length > 0 ? MENU_ITEMS.filter(matchesSearch) : MENU_ITEMS;
+
+  const categoryItems = selectedCategory === 'all'
+    ? allSearchMatches
+    : allSearchMatches.filter((item) => item.category === selectedCategory);
+
+  const ecuadorCount = categoryItems.filter((item) => item.origin === 'ecuador').length;
+  const colombiaCount = categoryItems.filter((item) => item.origin === 'colombia').length;
+
+  const filteredItems = selectedOrigin === 'all'
+    ? categoryItems
+    : categoryItems.filter((item) => item.origin === selectedOrigin);
 
   return (
     <section id="carta" className="py-24 bg-[#000000] border-t border-[#0B1F33] relative">
@@ -84,12 +116,43 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
             Especialidades preparadas al pedido
           </h2>
           <p className="text-base text-[#F5EBDD]/75 font-light">
-            Selecciona tus platos o banquetes para añadirlos a tu cotización o encargo directo. Cada plato se cocina con mariscos frescos seleccionados el mismo día.
+            Explora nuestra fusión gastronómica entre la costa ecuatoriana y el Caribe colombiano: selecciona tus platos, bebidas artesanales o banquetes para añadirlos a tu cotización o encargo directo.
           </p>
         </div>
 
-        {/* Filter Categories Segmented Control (Zero-clipping Capsule Bar with Scroll Chevrons) */}
+        {/* Search & Filter Controls */}
         <div className="relative max-w-4xl mx-auto mb-14 px-1 sm:px-4">
+          {/* Live Search Bar */}
+          <div className="max-w-xl mx-auto mb-6">
+            <label htmlFor="digital-menu-search" className="sr-only">
+              Buscar en la carta digital
+            </label>
+            <div className="relative flex items-center">
+              <Search
+                aria-hidden="true"
+                className="w-4 h-4 sm:w-5 sm:h-5 text-[#C9973D] absolute left-4 pointer-events-none"
+              />
+              <input
+                id="digital-menu-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Buscar platos, secos, arroces, mariscos, bebidas..."
+                className="w-full pl-11 pr-11 py-3 sm:py-3.5 text-sm text-[#F5EBDD] placeholder:text-[#F5EBDD]/45 bg-[#0B1F33]/80 border border-white/15 hover:border-[#C9973D]/40 focus:border-[#C9973D] focus:outline-none focus:ring-2 focus:ring-[#C9973D]/30 rounded-xl transition-all shadow-lg shadow-black/40"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Limpiar búsqueda"
+                  className="absolute right-3 p-1.5 rounded-lg text-[#F5EBDD]/60 hover:text-[#F5EBDD] hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9973D]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+          </div>
+
           <div className="relative flex items-center justify-center">
             
             {/* Left Scroll Arrow */}
@@ -142,12 +205,84 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
             )}
 
           </div>
+
+          {/* Balanced Origin Filter & Live Count Bar */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => setSelectedOrigin('all')}
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9973D] ${
+                selectedOrigin === 'all'
+                  ? 'bg-[#C9973D]/15 border-[#C9973D] text-[#D6B56A]'
+                  : 'bg-[#0B1F33]/40 border-white/10 text-[#F5EBDD]/70 hover:text-[#F5EBDD] hover:border-white/25'
+              }`}
+            >
+              Fusión Completa <span className="font-mono opacity-85">({categoryItems.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedOrigin('ecuador')}
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9973D] ${
+                selectedOrigin === 'ecuador'
+                  ? 'bg-[#C9973D]/15 border-[#C9973D] text-[#D6B56A]'
+                  : 'bg-[#0B1F33]/40 border-white/10 text-[#F5EBDD]/70 hover:text-[#F5EBDD] hover:border-white/25'
+              }`}
+            >
+              Cocina Ecuatoriana <span className="font-mono opacity-85">({ecuadorCount})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedOrigin('colombia')}
+              className={`px-3.5 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9973D] ${
+                selectedOrigin === 'colombia'
+                  ? 'bg-[#C9973D]/15 border-[#C9973D] text-[#D6B56A]'
+                  : 'bg-[#0B1F33]/40 border-white/10 text-[#F5EBDD]/70 hover:text-[#F5EBDD] hover:border-white/25'
+              }`}
+            >
+              Cocina Colombiana <span className="font-mono opacity-85">({colombiaCount})</span>
+            </button>
+          </div>
+
+          {trimmedQuery && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs text-[#F5EBDD]/70">
+              <span>
+                Mostrando <strong className="text-[#D6B56A] font-mono">{filteredItems.length}</strong>{' '}
+                {filteredItems.length === 1 ? 'resultado' : 'resultados'} para{' '}
+                <span className="text-[#F5EBDD] font-medium">“{trimmedQuery}”</span>
+              </span>
+              {selectedCategory !== 'all' && allSearchMatches.length > categoryItems.length && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('all')}
+                  className="text-[#C9973D] hover:text-[#D6B56A] underline underline-offset-4 cursor-pointer"
+                >
+                  Ver todos en la carta completa ({allSearchMatches.length})
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Menu Items Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredItems.map((item) => {
-            const count = addedItemIds[item.id] || 0;
+            const activeOption = item.options && item.options.length > 0
+              ? (selectedOptions[item.id] || item.options[0])
+              : null;
+            const effectiveId = activeOption ? `${item.id}::${activeOption}` : item.id;
+            const count = addedItemIds[effectiveId] || 0;
+
+            const handleAddClick = () => {
+              if (activeOption) {
+                onAddItem({
+                  ...item,
+                  id: effectiveId,
+                  name: `${item.name} (${activeOption})`,
+                });
+              } else {
+                onAddItem(item);
+              }
+            };
 
             return (
               <div
@@ -166,13 +301,18 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-                  {/* Highlight pill or badge */}
+                  {/* Highlight badge */}
                   {item.highlight && (
                     <div className="absolute top-3 left-3 bg-[#C9973D] text-black text-[11px] font-bold px-2.5 py-1 rounded-md shadow-md uppercase tracking-wide flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
                       <span>{item.highlight}</span>
                     </div>
                   )}
+
+                  {/* Origin badge */}
+                  <div className="absolute top-3 right-3 bg-black/75 backdrop-blur-sm text-[#D6B56A] border border-[#C9973D]/40 text-[10px] font-semibold px-2 py-1 rounded-md uppercase tracking-wider">
+                    {item.origin === 'ecuador' ? 'Ecuador' : 'Colombia'}
+                  </div>
 
                   {/* Serves Tag */}
                   <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs text-[#F5EBDD] bg-black/70 backdrop-blur-sm px-2.5 py-1 rounded-md border border-white/10">
@@ -207,6 +347,36 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
                     ))}
                   </div>
 
+                  {/* Selectable dish options (e.g. Con sangre / Sin sangre) */}
+                  {item.options && item.options.length > 0 && (
+                    <div className="space-y-1.5 pt-1">
+                      <span className="text-[11px] uppercase tracking-wider text-[#F5EBDD]/60 font-medium block">
+                        Elige tu preparación:
+                      </span>
+                      <div className="grid grid-cols-2 gap-2">
+                        {item.options.map((option) => {
+                          const isSelected = activeOption === option;
+                          return (
+                            <button
+                              key={option}
+                              type="button"
+                              onClick={() =>
+                                setSelectedOptions((prev) => ({ ...prev, [item.id]: option }))
+                              }
+                              className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9973D] ${
+                                isSelected
+                                  ? 'bg-[#C9973D]/20 border-[#C9973D] text-[#D6B56A] font-semibold'
+                                  : 'bg-black/40 border-white/15 text-[#F5EBDD]/70 hover:text-[#F5EBDD] hover:border-white/30'
+                              }`}
+                            >
+                              {option}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Add to order action */}
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                     <span className="text-xs text-[#F5EBDD]/60 flex items-center gap-1">
@@ -215,7 +385,7 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
                     </span>
 
                     <button
-                      onClick={() => onAddItem(item)}
+                      onClick={handleAddClick}
                       className={`inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg transition-all duration-200 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9973D] ${
                         count > 0
                           ? 'bg-[#0F6B7A] text-white hover:bg-[#0a4f5b]'
@@ -241,6 +411,45 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
             );
           })}
         </div>
+
+        {filteredItems.length === 0 && (
+          <div className="max-w-lg mx-auto text-center py-14 px-6 rounded-2xl bg-[#0B1F33]/35 border border-white/10 space-y-4">
+            <Search className="w-8 h-8 text-[#C9973D] mx-auto opacity-80" />
+            <div className="space-y-1">
+              <h3 className="text-lg font-semibold text-[#F5EBDD]">
+                No encontramos platos con esa búsqueda
+              </h3>
+              <p className="text-sm text-[#F5EBDD]/65 font-light">
+                Prueba con otro ingrediente, categoría o limpia los filtros para explorar toda la carta.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              {selectedCategory !== 'all' && allSearchMatches.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory('all');
+                    setSelectedOrigin('all');
+                  }}
+                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#C9973D] text-black hover:bg-[#D6B56A] transition-colors cursor-pointer"
+                >
+                  Buscar en toda la carta ({allSearchMatches.length})
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory('all');
+                  setSelectedOrigin('all');
+                }}
+                className="px-4 py-2 text-xs font-medium rounded-lg bg-[#0B1F33] text-[#F5EBDD] border border-white/15 hover:border-[#C9973D] transition-colors cursor-pointer"
+              >
+                Limpiar búsqueda y filtros
+              </button>
+            </div>
+          </div>
+        )}
 
       </div>
     </section>
