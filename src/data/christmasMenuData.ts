@@ -11,6 +11,8 @@ export interface ChristmasCombo {
   id: string;
   name: string;
   serves: string;
+  price: number;
+  pricePerPerson: number;
   description: string;
   includes: string[];
   image: string;
@@ -21,41 +23,71 @@ export const CHRISTMAS_DISH_IMAGES = {
   picada: assetUrl('/images/navidad_picada_mar_1795699012607.jpg'),
   cevicheCoctel: assetUrl('/images/navidad_ceviche_coctel_1795699011314.jpg'),
   cerdoFestivo: assetUrl('/images/navidad_cerdo_festivo_1795699013842.jpg'),
+  lomosPerniles: assetUrl('/images/navidad_lomos_perniles_gourmet_1797446359683.jpg'),
+  pernilCompleto: assetUrl('/images/navidad_pernil_completo_gourmet_1797446361342.jpg'),
   comboNovena: assetUrl('/images/navidad_combo_novena_1795699755833.jpg'),
   cenaFamiliar: assetUrl('/images/navidad_combo_familiar_1795699014650.jpg'),
   comboEmpresarial: assetUrl('/images/navidad_combo_empresarial_gourmet_1795710760428.jpg'),
 };
+
+export interface LomoPernilPresentation {
+  id: string;
+  weight: string;
+  serves: string;
+  price: number;
+}
+
+export interface PernilCompletoOption {
+  id: string;
+  weight: string;
+  price: number;
+  servesRange: string;
+  withBone: string;
+  boneless: string;
+}
 
 export const CHRISTMAS_BROCHURE_PAGES: BrochurePage[] = [
   {
     id: 'portada',
     title: 'Portada · Especial Navidad y Fin de Año 2026',
     subtitle: 'El sabor fresco del mar y los clásicos navideños en Barranquilla',
-    image: assetUrl('/images/portada_navidad_cerdo_horneado_1797267738643.jpg'),
+    image: assetUrl('/images/folleto_01_portada_4k.jpg'),
   },
   {
     id: 'picar',
     title: 'Para Picar y Compartir · Ceviches y Cócteles',
     subtitle: 'El sabor perfecto para tus novenas, reuniones y celebraciones',
-    image: assetUrl('/assets/aistudio/Men__festivo_de_sabores_del_mar_505b796d.png'),
+    image: assetUrl('/images/folleto_02_picar_4k.jpg'),
   },
   {
     id: 'cerdo',
     title: 'Cenas Navideñas · Cerdo Festivo Horneado',
     subtitle: 'Platos fuertes para celebrar y compartir alrededor de la mesa',
-    image: assetUrl('/images/cena_navidena_cerdo_gourmet_1795711120982.jpg'),
+    image: assetUrl('/images/folleto_03_cerdo_4k.jpg'),
+  },
+  {
+    id: 'lomos-perniles',
+    title: 'Lomos y Perniles de Cerdo Horneados · 4 a 10 lb',
+    subtitle: 'Presentaciones de 4, 6, 8 y 10 libras con salsa a elección',
+    image: assetUrl('/images/folleto_06_lomos_perniles_4k.jpg'),
+  },
+  {
+    id: 'perniles-completos',
+    title: 'Perniles Completos Horneados · 13,5 y 15 lb',
+    subtitle: 'El gran protagonista de tu mesa navideña para 28 a 40 personas',
+    image: assetUrl('/images/folleto_07_perniles_completos_4k.jpg'),
   },
   {
     id: 'combos',
     title: 'Combos Todo en Uno · Los Favoritos',
     subtitle: 'Todo lo que necesitas para celebrar, compartir y disfrutar sin complicaciones',
-    image: assetUrl('/images/combos_navidenos_gourmet_pro_v3.jpg'),
+    image: assetUrl('/images/folleto_04_combos_4k.jpg'),
   },
   {
     id: 'reservas',
     title: 'Información y Reservas',
     subtitle: 'Anticipación, cierres de agenda navideña, pagos y empaque',
-    image: assetUrl('/assets/aistudio/Informaci_n_y_Reservas_Fusi_n_del_Mar_e91094ce.png'),
+    image: assetUrl('/images/folleto_05_reservas_4k.jpg'),
   },
 ];
 
@@ -64,6 +96,8 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     id: 'combo-novena',
     name: 'Combo Novena',
     serves: 'Ideal para 6 a 8 personas',
+    price: 280000,
+    pricePerPerson: 35000,
     description:
       'Una combinación perfecta para compartir durante tus novenas y reuniones especiales.',
     includes: [
@@ -77,6 +111,8 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     id: 'cena-familiar',
     name: 'Cena Familiar',
     serves: 'Ideal para 10 a 12 personas',
+    price: 560000,
+    pricePerPerson: 56000,
     description:
       'Una cena especial para disfrutar en familia, con el auténtico sabor de la Navidad.',
     includes: [
@@ -91,10 +127,12 @@ export const CHRISTMAS_COMBOS: ChristmasCombo[] = [
     id: 'combo-empresarial',
     name: 'Combo Empresarial',
     serves: 'Ideal para 15 personas en adelante',
+    price: 975000,
+    pricePerPerson: 65000,
     description:
       'La opción perfecta para compartir con compañeros de trabajo, celebrar en equipo y disfrutar de una experiencia gastronómica especial.',
     includes: [
-      '15 vasitos individuales de cóctel o ceviche.',
+      '2 litros de cóctel o ceviche.',
       '2 Picadas Fusión del Mar Grandes.',
       'Porciones individuales de Cerdo Festivo Horneado con sus acompañamientos.',
     ],
@@ -131,6 +169,39 @@ export const CERDO_SALADS = [
   {
     name: 'Ensalada Navideña Salada',
     description: 'Mezcla de vegetales y papa.',
+  },
+];
+
+export const LOMOS_PERNILES_SAUCES = [
+  'Ciruela y vino tinto',
+  'Glaseado de piña',
+  'Glaseado de tamarindo',
+  'BBQ artesanal',
+];
+
+export const LOMOS_PERNILES_PRESENTATIONS: LomoPernilPresentation[] = [
+  { id: '4lb', weight: '4 libras', serves: '8 a 10 personas', price: 136000 },
+  { id: '6lb', weight: '6 libras', serves: '12 a 14 personas', price: 204000 },
+  { id: '8lb', weight: '8 libras', serves: '20 personas', price: 270000 },
+  { id: '10lb', weight: '10 libras', serves: '25 personas', price: 330000 },
+];
+
+export const PERNILES_COMPLETOS_OPTIONS: PernilCompletoOption[] = [
+  {
+    id: '15lb',
+    weight: '15 libras',
+    price: 460000,
+    servesRange: '30 a 40 personas',
+    withBone: 'Con hueso: 30 personas',
+    boneless: 'Sin hueso: 40 personas',
+  },
+  {
+    id: '13-5lb',
+    weight: '13,5 libras',
+    price: 414000,
+    servesRange: '28 a 32 personas',
+    withBone: 'Con hueso: 28 personas',
+    boneless: 'Sin hueso: 32 personas',
   },
 ];
 

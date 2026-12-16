@@ -6,6 +6,9 @@ import {
   CERDO_SAUCES,
   CERDO_SIDES,
   CERDO_SALADS,
+  LOMOS_PERNILES_PRESENTATIONS,
+  PERNILES_COMPLETOS_OPTIONS,
+  LOMOS_PERNILES_SAUCES,
 } from '../data/christmasMenuData';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
 
@@ -23,6 +26,8 @@ type ChristmasOptionKey =
   | 'combo-novena'
   | 'cena-familiar'
   | 'combo-empresarial'
+  | 'lomos-perniles'
+  | 'perniles-completos'
   | 'cerdo-festivo'
   | 'picada-mar'
   | 'ceviches-cocteles';
@@ -53,18 +58,38 @@ export const InteractiveQuoter: React.FC = () => {
   const [cevicheDish, setCevicheDish] = useState<
     'Cóctel de Camarón Tradicional' | 'Ceviche de Camarón o Mixto'
   >('Cóctel de Camarón Tradicional');
-  const [cevicheFormat, setCevicheFormat] = useState<'Por litro' | 'En vasitos individuales'>(
-    'Por litro'
-  );
+  const [cevicheLiters, setCevicheLiters] = useState<
+    '1 litro' | '2 litros' | '3 litros' | 'Porciones individuales'
+  >('1 litro');
   const [cevicheSide, setCevicheSide] = useState<'Galletas de soda' | 'Chips de plátano verde'>(
     'Chips de plátano verde'
   );
   const [vasitosChoice, setVasitosChoice] = useState<
     'Cóctel de Camarón' | 'Ceviche de Camarón o Mixto' | 'Surtidos (Cóctel y Ceviche)'
   >('Surtidos (Cóctel y Ceviche)');
+  const [lomoPernilCut, setLomoPernilCut] = useState<'Lomo de Cerdo' | 'Pernil de Cerdo'>(
+    'Lomo de Cerdo'
+  );
+  const [lomoPernilWeightId, setLomoPernilWeightId] = useState<string>(
+    LOMOS_PERNILES_PRESENTATIONS[1].id
+  );
+  const [pernilCompletoId, setPernilCompletoId] = useState<string>(
+    PERNILES_COMPLETOS_OPTIONS[0].id
+  );
+  const [pernilCompletoBone, setPernilCompletoBone] = useState<'Con hueso' | 'Sin hueso'>(
+    'Sin hueso'
+  );
+  const [roastSauce, setRoastSauce] = useState<string>(LOMOS_PERNILES_SAUCES[0]);
   const [extraLitroCeviche, setExtraLitroCeviche] = useState(false);
   const [extraPicadaNavidad, setExtraPicadaNavidad] = useState(false);
   const [ownRefractarias, setOwnRefractarias] = useState(false);
+
+  const selectedLomoPernilPres =
+    LOMOS_PERNILES_PRESENTATIONS.find((p) => p.id === lomoPernilWeightId) ??
+    LOMOS_PERNILES_PRESENTATIONS[0];
+  const selectedPernilCompletoOpt =
+    PERNILES_COMPLETOS_OPTIONS.find((p) => p.id === pernilCompletoId) ??
+    PERNILES_COMPLETOS_OPTIONS[0];
 
   // --- Shared Coordination State ---
   const [eventDate, setEventDate] = useState('');
@@ -89,6 +114,8 @@ export const InteractiveQuoter: React.FC = () => {
     name: string;
     serves: string;
     suggestedGuests: number;
+    price?: number;
+    pricePerPerson?: number;
     summary: string;
     includes: string[];
   }[] = [
@@ -98,6 +125,8 @@ export const InteractiveQuoter: React.FC = () => {
       name: CHRISTMAS_COMBOS[0].name,
       serves: CHRISTMAS_COMBOS[0].serves,
       suggestedGuests: 8,
+      price: CHRISTMAS_COMBOS[0].price,
+      pricePerPerson: CHRISTMAS_COMBOS[0].pricePerPerson,
       summary: CHRISTMAS_COMBOS[0].description,
       includes: CHRISTMAS_COMBOS[0].includes,
     },
@@ -107,6 +136,8 @@ export const InteractiveQuoter: React.FC = () => {
       name: CHRISTMAS_COMBOS[1].name,
       serves: CHRISTMAS_COMBOS[1].serves,
       suggestedGuests: 12,
+      price: CHRISTMAS_COMBOS[1].price,
+      pricePerPerson: CHRISTMAS_COMBOS[1].pricePerPerson,
       summary: CHRISTMAS_COMBOS[1].description,
       includes: CHRISTMAS_COMBOS[1].includes,
     },
@@ -116,8 +147,40 @@ export const InteractiveQuoter: React.FC = () => {
       name: CHRISTMAS_COMBOS[2].name,
       serves: CHRISTMAS_COMBOS[2].serves,
       suggestedGuests: 15,
+      price: CHRISTMAS_COMBOS[2].price,
+      pricePerPerson: CHRISTMAS_COMBOS[2].pricePerPerson,
       summary: CHRISTMAS_COMBOS[2].description,
       includes: CHRISTMAS_COMBOS[2].includes,
+    },
+    {
+      id: 'lomos-perniles',
+      category: 'Por Libras · 4 a 10 lb',
+      name: 'Lomos y Perniles Horneados',
+      serves: `${selectedLomoPernilPres.weight} (${selectedLomoPernilPres.serves})`,
+      suggestedGuests: 12,
+      price: selectedLomoPernilPres.price,
+      summary:
+        'Exquisitos lomos y perniles de cerdo horneados lentamente en presentaciones de 4, 6, 8 y 10 libras con salsa incluida.',
+      includes: [
+        '4 lb ($136.000) · 6 lb ($204.000) · 8 lb ($270.000) · 10 lb ($330.000).',
+        'Precios aplicables tanto para lomos como para perniles.',
+        'Incluye salsa a elección: ciruela y vino tinto, piña, tamarindo o BBQ.',
+      ],
+    },
+    {
+      id: 'perniles-completos',
+      category: 'Edición Especial · Pieza Completa',
+      name: 'Perniles Completos Horneados',
+      serves: `${selectedPernilCompletoOpt.weight} (${selectedPernilCompletoOpt.servesRange})`,
+      suggestedGuests: 30,
+      price: selectedPernilCompletoOpt.price,
+      summary:
+        'Perniles de cerdo completos de 13,5 lb ($414.000) y 15 lb ($460.000) con o sin hueso y salsa festiva a elección.',
+      includes: [
+        '15 libras ($460.000) · Con hueso 30p | Sin hueso 40p.',
+        '13,5 libras ($414.000) · Con hueso 28p | Sin hueso 32p.',
+        'Incluye salsa a elección · Unidades limitadas sujetas a confirmación.',
+      ],
     },
     {
       id: 'cerdo-festivo',
@@ -151,13 +214,13 @@ export const InteractiveQuoter: React.FC = () => {
       id: 'ceviches-cocteles',
       category: 'Para Picar y Compartir',
       name: 'Ceviches y Cócteles',
-      serves: 'Por litro o vasitos individuales',
+      serves: 'Por litros o porciones individuales',
       suggestedGuests: 8,
       summary:
         'Cóctel de Camarón Tradicional o Ceviche de Camarón o Mixto marinados al momento con aguacate y vegetales frescos.',
       includes: [
         'Preparación fresca al momento con limón, cilantro y aguacate.',
-        'Formato por litro o en vasitos individuales.',
+        'Presentación disponible por litros o en porciones individuales.',
         'Incluye galletas de soda o chips de plátano verde.',
       ],
     },
@@ -188,42 +251,42 @@ export const InteractiveQuoter: React.FC = () => {
     cerdo_criollo: {
       name: 'Cena Festiva de Pernil y Lomo Horneado',
       badge: 'Favorito de Fiestas',
-      pricePerGuest: 48000,
+      pricePerGuest: 55000,
       description:
         'Pernil o lomo al horno a fuego lento con cuero crocante + Arroz de maíz o dulce + Ensalada navideña y salsa de ciruelas.',
     },
     clasica: {
       name: 'Experiencia Marina Costera Tradicional',
       badge: 'Clásico Marino',
-      pricePerGuest: 45000,
+      pricePerGuest: 56000,
       description:
         'Ceviches frescos o Encebollado tradicional de albacora + Encocado esmeraldeño o Arroz Marinero + Patacones.',
     },
     mar_y_tierra: {
       name: 'Banquete Fusión Mar y Selva (Dúo Gourmet)',
       badge: 'Fusión Especial',
-      pricePerGuest: 56000,
+      pricePerGuest: 68000,
       description:
         'Medallones de lomo braseado y camarones jumbo al ajillo + Puré gratinado al horno, arroz con coco y ensalada festiva.',
     },
     cangrejada_gala: {
       name: 'Festín VIP de Cangrejos Criollos o Langosta',
       badge: 'Experiencia VIP',
-      pricePerGuest: 75000,
+      pricePerGuest: 95000,
       description:
         'Cangrejada criolla al caldo de cerveza o Langosta al carbón + Cazuela marinera en paila de barro + Sangría artesanal.',
     },
     tradicion_paila: {
       name: 'Festín Criollo de Fritada de Paila y Secos',
       badge: 'Tradición y Paila',
-      pricePerGuest: 38000,
+      pricePerGuest: 46000,
       description:
         'Fritada tradicional de costilla y pulpa en paila de bronce o Seco de carne braseada + Llapingachos de papa, mote y agrio.',
     },
     desayuno_brunch: {
       name: 'Brunch y Desayuno Criollo Manabita',
       badge: 'Desayuno de Gala',
-      pricePerGuest: 32000,
+      pricePerGuest: 38000,
       description:
         'Bolón mixto de queso y chicharrón o Tigrillo zarumeño + Huevo tierno, lomo mechado, chifles crocantes y café negro de olla.',
     },
@@ -231,8 +294,8 @@ export const InteractiveQuoter: React.FC = () => {
 
   const selectedTier = tierPrices[tier];
   const baseCost = guests * selectedTier.pricePerGuest;
-  const drinkCost = includesDrinks ? guests * 8000 : 0;
-  const pataconesCost = includesExtraPatacones ? 25000 : 0;
+  const drinkCost = includesDrinks ? guests * 10000 : 0;
+  const pataconesCost = includesExtraPatacones ? 30000 : 0;
   const totalCost = baseCost + drinkCost + pataconesCost;
 
   const occasionsList = [
@@ -281,13 +344,35 @@ export const InteractiveQuoter: React.FC = () => {
     }
 
     if (christmasOption === 'combo-empresarial') {
-      lines.push(`15 vasitos individuales: ${vasitosChoice}`);
+      lines.push(`2 litros de cóctel o ceviche: ${vasitosChoice}`);
     }
 
     if (christmasOption === 'ceviches-cocteles') {
       lines.push(`Variedad: ${cevicheDish}`);
-      lines.push(`Presentación: ${cevicheFormat}`);
+      lines.push(
+        cevicheLiters === 'Porciones individuales'
+          ? 'Presentación: Porciones individuales'
+          : `Presentación: Por litros (${cevicheLiters})`
+      );
       lines.push(`Acompañamiento: ${cevicheSide}`);
+    }
+
+    if (christmasOption === 'lomos-perniles') {
+      lines.push(`Corte elegido: ${lomoPernilCut} Horneado`);
+      lines.push(
+        `Presentación: ${selectedLomoPernilPres.weight} (${selectedLomoPernilPres.serves}) · ${formatShortCOP(selectedLomoPernilPres.price)}`
+      );
+      lines.push(`Salsa incluida: ${roastSauce}`);
+    }
+
+    if (christmasOption === 'perniles-completos') {
+      lines.push(
+        `Pernil Completo: ${selectedPernilCompletoOpt.weight} (${selectedPernilCompletoOpt.servesRange}) · ${formatShortCOP(selectedPernilCompletoOpt.price)}`
+      );
+      lines.push(
+        `Presentación: ${pernilCompletoBone} (${pernilCompletoBone === 'Con hueso' ? selectedPernilCompletoOpt.withBone : selectedPernilCompletoOpt.boneless})`
+      );
+      lines.push(`Salsa incluida: ${roastSauce}`);
     }
 
     if (extraLitroCeviche) {
@@ -313,18 +398,22 @@ export const InteractiveQuoter: React.FC = () => {
         .map((line) => `- ${line}`)
         .join('\n');
 
-      const text = `¡Hola Fusión del Mar! Quisiera cotizar y agendar del *Menú Especial Navidad y Fin de Año 2026*:
+      const priceLine = selectedChristmasOption.price
+        ? `\n- *Valor:* ${formatShortCOP(selectedChristmasOption.price)}${selectedChristmasOption.pricePerPerson ? ` (${formatShortCOP(selectedChristmasOption.pricePerPerson)} c/p)` : ''}${extraLitroCeviche || extraPicadaNavidad ? ' + adicionales seleccionados' : ''}`
+        : '';
+
+      const text = `¡Hola Fusión del Mar! Quisiera ${selectedChristmasOption.price ? 'reservar' : 'cotizar y agendar'} del *Menú Especial Navidad y Fin de Año 2026*:
 
 - *Ocasión:* ${christmasOccasion}
 - *Invitados estimados:* ${guests} ${guests === 1 ? 'persona' : 'personas'}
-- *Opción seleccionada:* ${selectedChristmasOption.name} (${selectedChristmasOption.serves})
+- *Opción seleccionada:* ${selectedChristmasOption.name} (${selectedChristmasOption.serves})${priceLine}
 ${detailBullets}
 - *Fecha deseada:* ${eventDate || 'Por coordinar'} a las ${eventTime}
 - *Sector de entrega:* ${zone}
 - *Nombre:* ${name || 'Cliente interesado'}
 - *Notas:* ${notes || 'Sin requerimientos especiales'}
 
-¿Me podrían compartir el valor total y confirmar disponibilidad de agenda? Muchas gracias.`;
+¿Me podrían confirmar disponibilidad de agenda${selectedChristmasOption.price ? ' y detalles del abono del 60%' : ' y el valor total'}? Muchas gracias.`;
 
       return `${BRAND_INFO.whatsappUrl}?text=${encodeURIComponent(text)}`;
     }
@@ -333,8 +422,8 @@ ${detailBullets}
 - *Ocasión:* ${occasion}
 - *Número de Comensales:* ${guests} ${guests === 1 ? 'persona (Individual)' : guests === 2 ? 'personas (Dúo / Pareja)' : 'personas'}
 - *Menú Seleccionado:* ${selectedTier.name} (${formatShortCOP(selectedTier.pricePerGuest)}/persona)
-- *Bebidas Artesanales:* ${includesDrinks ? `Sí (+${formatShortCOP(8000)}/persona)` : 'No'}
-- *Extra Patacones y Salsas:* ${includesExtraPatacones ? `Sí (+${formatShortCOP(25000)})` : 'No'}
+- *Bebidas Artesanales:* ${includesDrinks ? `Sí (+${formatShortCOP(10000)}/persona)` : 'No'}
+- *Extra Patacones y Salsas:* ${includesExtraPatacones ? `Sí (+${formatShortCOP(30000)})` : 'No'}
 - *Fecha Tentativa:* ${eventDate || 'Por coordinar'} a las ${eventTime}
 - *Zona de Entrega:* ${zone}
 - *Estimado Total:* ~${formatPriceCOP(totalCost)}
@@ -552,9 +641,28 @@ ${detailBullets}
                               {opt.summary}
                             </p>
                           </div>
-                          <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
-                            <span className="text-[#F5EBDD]/55">Tarifa de temporada</span>
-                            <span className="font-semibold text-[#D6B56A]">Cotizar por WhatsApp</span>
+                          <div className="mt-3 pt-2.5 border-t border-white/10 flex items-baseline justify-between gap-2 text-[11px]">
+                            {opt.price ? (
+                              <>
+                                <span className="font-mono font-bold text-sm text-[#D6B56A] tabular-nums">
+                                  {formatShortCOP(opt.price)}
+                                </span>
+                                <span className="font-mono text-[#F5EBDD]/75 tabular-nums whitespace-nowrap">
+                                  {opt.pricePerPerson
+                                    ? `${formatShortCOP(opt.pricePerPerson)} c/p`
+                                    : opt.category.includes('Libras')
+                                      ? '4 opciones de peso'
+                                      : 'Disponibilidad limitada'}
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                <span className="text-[#F5EBDD]/55">Tarifa de temporada</span>
+                                <span className="font-semibold text-[#D6B56A]">
+                                  Cotizar por WhatsApp
+                                </span>
+                              </>
+                            )}
                           </div>
                         </button>
                       );
@@ -654,6 +762,171 @@ ${detailBullets}
                     </div>
                   )}
 
+                  {/* Lomos y Perniles Customizers (4 a 10 lb) */}
+                  {christmasOption === 'lomos-perniles' && (
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <span className="text-xs font-semibold text-[#D6B56A] block">
+                          Elige el corte
+                        </span>
+                        <div className="grid grid-cols-2 gap-2.5">
+                          {(['Lomo de Cerdo', 'Pernil de Cerdo'] as const).map((cut) => (
+                            <button
+                              key={cut}
+                              type="button"
+                              onClick={() => setLomoPernilCut(cut)}
+                              className={`px-3.5 py-2.5 rounded-xl text-xs font-medium text-left transition-colors cursor-pointer border ${
+                                lomoPernilCut === cut
+                                  ? 'bg-[#C9973D] text-black border-[#C9973D] font-semibold'
+                                  : 'bg-[#0B1F33]/50 text-[#F5EBDD]/85 border-white/10 hover:border-[#C9973D]/50'
+                              }`}
+                            >
+                              {cut}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <span className="text-xs font-semibold text-[#D6B56A] block">
+                          Presentación, rendimiento y precio
+                        </span>
+                        <div className="grid grid-cols-2 gap-2.5">
+                          {LOMOS_PERNILES_PRESENTATIONS.map((pres) => (
+                            <button
+                              key={pres.id}
+                              type="button"
+                              onClick={() => setLomoPernilWeightId(pres.id)}
+                              className={`p-3 rounded-xl text-left transition-colors cursor-pointer border flex items-center justify-between gap-2 ${
+                                lomoPernilWeightId === pres.id
+                                  ? 'bg-[#0B1F33] text-[#D6B56A] border-[#C9973D] font-semibold'
+                                  : 'bg-[#050B11] text-[#F5EBDD]/80 border-white/10 hover:border-[#C9973D]/40'
+                              }`}
+                            >
+                              <div>
+                                <span className="text-xs font-bold block text-[#F5EBDD]">
+                                  {pres.weight}
+                                </span>
+                                <span className="text-[10px] text-[#F5EBDD]/65">{pres.serves}</span>
+                              </div>
+                              <span className="text-xs font-mono font-bold text-[#D6B56A] tabular-nums">
+                                {formatShortCOP(pres.price)}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <span className="text-xs font-semibold text-[#D6B56A] block">
+                          Incluye salsa a elección
+                        </span>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          {LOMOS_PERNILES_SAUCES.map((sauce) => (
+                            <button
+                              key={sauce}
+                              type="button"
+                              onClick={() => setRoastSauce(sauce)}
+                              className={`px-3 py-2 rounded-xl text-xs text-left font-medium transition-colors cursor-pointer border ${
+                                roastSauce === sauce
+                                  ? 'bg-[#C9973D] text-black border-[#C9973D] font-semibold'
+                                  : 'bg-[#050B11] text-[#F5EBDD]/80 border-white/10 hover:border-[#C9973D]/40'
+                              }`}
+                            >
+                              {sauce}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Perniles Completos Customizers (13,5 y 15 lb) */}
+                  {christmasOption === 'perniles-completos' && (
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <span className="text-xs font-semibold text-[#D6B56A] block">
+                          Disponibilidad actual por peso
+                        </span>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          {PERNILES_COMPLETOS_OPTIONS.map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setPernilCompletoId(opt.id)}
+                              className={`p-3 rounded-xl text-left transition-colors cursor-pointer border space-y-1 ${
+                                pernilCompletoId === opt.id
+                                  ? 'bg-[#0B1F33] border-[#C9973D] ring-1 ring-[#C9973D]'
+                                  : 'bg-[#050B11] border-white/10 hover:border-[#C9973D]/40'
+                              }`}
+                            >
+                              <div className="flex items-baseline justify-between gap-2">
+                                <span className="text-xs font-bold text-[#F5EBDD]">
+                                  {opt.weight}
+                                </span>
+                                <span className="text-xs font-mono font-bold text-[#D6B56A] tabular-nums">
+                                  {formatShortCOP(opt.price)}
+                                </span>
+                              </div>
+                              <span className="text-[10px] text-[#D6B56A] block">
+                                {opt.servesRange}
+                              </span>
+                              <span className="text-[10px] text-[#F5EBDD]/65 block">
+                                {opt.withBone} | {opt.boneless}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1.5">
+                          <span className="text-xs font-semibold text-[#D6B56A] block">
+                            Presentación
+                          </span>
+                          <div className="flex gap-2">
+                            {(['Con hueso', 'Sin hueso'] as const).map((bone) => (
+                              <button
+                                key={bone}
+                                type="button"
+                                onClick={() => setPernilCompletoBone(bone)}
+                                className={`flex-1 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer border ${
+                                  pernilCompletoBone === bone
+                                    ? 'bg-[#C9973D] text-black border-[#C9973D] font-semibold'
+                                    : 'bg-[#050B11] text-[#F5EBDD]/80 border-white/10'
+                                }`}
+                              >
+                                {bone}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <span className="text-xs font-semibold text-[#D6B56A] block">
+                            Salsa incluida
+                          </span>
+                          <div className="grid grid-cols-2 gap-2">
+                            {LOMOS_PERNILES_SAUCES.map((sauce) => (
+                              <button
+                                key={sauce}
+                                type="button"
+                                onClick={() => setRoastSauce(sauce)}
+                                className={`px-2.5 py-2 rounded-xl text-[11px] text-left font-medium transition-colors cursor-pointer border ${
+                                  roastSauce === sauce
+                                    ? 'bg-[#0B1F33] text-[#D6B56A] border-[#C9973D] font-semibold'
+                                    : 'bg-[#050B11] text-[#F5EBDD]/80 border-white/10'
+                                }`}
+                              >
+                                {sauce}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Picada Size & Preparation */}
                   {christmasOption === 'picada-mar' && (
                     <div className="space-y-2">
@@ -708,11 +981,11 @@ ${detailBullets}
                     </div>
                   )}
 
-                  {/* Combo Empresarial vasitos preference */}
+                  {/* Combo Empresarial 2 litros preference */}
                   {christmasOption === 'combo-empresarial' && (
                     <div className="space-y-2">
                       <span className="text-xs font-semibold text-[#D6B56A] block">
-                        Preferencia para los 15 vasitos individuales
+                        Preferencia para los 2 litros de cóctel o ceviche
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         {(
@@ -767,23 +1040,36 @@ ${detailBullets}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                           <span className="text-xs font-semibold text-[#D6B56A] block">
-                            Presentación
+                            Presentación · Por litros o porciones individuales
                           </span>
-                          <div className="flex gap-2">
-                            {(['Por litro', 'En vasitos individuales'] as const).map((fmt) => (
-                              <button
-                                key={fmt}
-                                type="button"
-                                onClick={() => setCevicheFormat(fmt)}
-                                className={`flex-1 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer border ${
-                                  cevicheFormat === fmt
-                                    ? 'bg-[#0B1F33] text-[#D6B56A] border-[#C9973D] font-semibold'
-                                    : 'bg-[#050B11] text-[#F5EBDD]/80 border-white/10'
-                                }`}
-                              >
-                                {fmt}
-                              </button>
-                            ))}
+                          <div className="space-y-2">
+                            <div className="grid grid-cols-3 gap-2">
+                              {(['1 litro', '2 litros', '3 litros'] as const).map((option) => (
+                                <button
+                                  key={option}
+                                  type="button"
+                                  onClick={() => setCevicheLiters(option)}
+                                  className={`px-2.5 py-2 rounded-xl text-xs font-medium text-center transition-colors cursor-pointer border whitespace-nowrap ${
+                                    cevicheLiters === option
+                                      ? 'bg-[#0B1F33] text-[#D6B56A] border-[#C9973D] font-semibold'
+                                      : 'bg-[#050B11] text-[#F5EBDD]/80 border-white/10'
+                                  }`}
+                                >
+                                  {option}
+                                </button>
+                              ))}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setCevicheLiters('Porciones individuales')}
+                              className={`w-full px-3 py-2 rounded-xl text-xs font-medium text-center transition-colors cursor-pointer border ${
+                                cevicheLiters === 'Porciones individuales'
+                                  ? 'bg-[#0B1F33] text-[#D6B56A] border-[#C9973D] font-semibold'
+                                  : 'bg-[#050B11] text-[#F5EBDD]/80 border-white/10'
+                              }`}
+                            >
+                              Porciones individuales
+                            </button>
                           </div>
                         </div>
 
@@ -1029,7 +1315,7 @@ ${detailBullets}
                       />
                       <div className="text-left">
                         <span className="text-xs font-medium text-[#F5EBDD] block">
-                          Bebidas Naturales o Sangría (+{formatShortCOP(8000)}/p)
+                          Bebidas Naturales o Sangría (+{formatShortCOP(10000)}/p)
                         </span>
                         <span className="text-[10px] text-[#F5EBDD]/60">
                           Jugo de maracuyá de 1L o sangría costera macerada
@@ -1046,7 +1332,7 @@ ${detailBullets}
                       />
                       <div className="text-left">
                         <span className="text-xs font-medium text-[#F5EBDD] block">
-                          Extra Patacones y Salsas (+{formatShortCOP(25000)})
+                          Extra Patacones y Salsas (+{formatShortCOP(30000)})
                         </span>
                         <span className="text-[10px] text-[#F5EBDD]/60">
                           Canasta grande de chifles y patacones con salsas caseras
@@ -1110,7 +1396,7 @@ ${detailBullets}
                 </label>
                 <input
                   type="text"
-                  placeholder="Ej: alergias, dirección aproximada, cantidad exacta de vasitos..."
+                  placeholder="Ej: alergias, dirección aproximada, cantidad exacta de litros..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full bg-[#0B1F33] border border-white/10 rounded-xl px-3 py-2 text-xs text-[#F5EBDD] placeholder:text-white/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9973D]"
@@ -1197,18 +1483,46 @@ ${detailBullets}
                   </div>
 
                   {/* Christmas Price Callout */}
-                  <div className="pt-4 border-t border-[#C9973D]/30 flex items-center justify-between gap-3">
-                    <div>
-                      <span className="text-xs uppercase tracking-wider text-[#F5EBDD]/70 block">
-                        Valor Especial de Temporada
-                      </span>
-                      <span className="text-[11px] text-[#C9973D]">
-                        Cotización exacta según cantidad y fecha
-                      </span>
-                    </div>
-                    <span className="text-sm sm:text-base font-bold text-[#D6B56A] text-right shrink-0">
-                      A consultar
-                    </span>
+                  <div className="pt-4 border-t border-[#C9973D]/30 flex items-end justify-between gap-3">
+                    {selectedChristmasOption.price ? (
+                      <>
+                        <div>
+                          <span className="text-xs uppercase tracking-wider text-[#F5EBDD]/70 block">
+                            {selectedChristmasOption.pricePerPerson
+                              ? 'Valor del Combo'
+                              : 'Valor Seleccionado'}
+                          </span>
+                          <span className="text-[11px] font-mono text-[#C9973D] tabular-nums block">
+                            {selectedChristmasOption.pricePerPerson
+                              ? `${formatShortCOP(selectedChristmasOption.pricePerPerson)} c/p · `
+                              : ''}
+                            Abono 60%: {formatShortCOP(Math.round(selectedChristmasOption.price * 0.6))}
+                          </span>
+                          {(extraLitroCeviche || extraPicadaNavidad) && (
+                            <span className="text-[10px] text-[#F5EBDD]/60 block mt-0.5">
+                              + Adicionales seleccionados por confirmar
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-2xl sm:text-3xl font-bold font-mono text-[#D6B56A] tabular-nums text-right shrink-0">
+                          {formatShortCOP(selectedChristmasOption.price)}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <div>
+                          <span className="text-xs uppercase tracking-wider text-[#F5EBDD]/70 block">
+                            Valor Especial de Temporada
+                          </span>
+                          <span className="text-[11px] text-[#C9973D]">
+                            Cotización exacta según cantidad y fecha
+                          </span>
+                        </div>
+                        <span className="text-sm sm:text-base font-bold text-[#D6B56A] text-right shrink-0">
+                          A consultar
+                        </span>
+                      </>
+                    )}
                   </div>
                 </>
               ) : (

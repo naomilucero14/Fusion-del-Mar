@@ -3,6 +3,7 @@ import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { MenuItem } from '../types';
 import { BRAND_INFO, formatPriceCOP, formatShortCOP } from '../data/brandData';
 import { WhatsAppIcon } from './icons/WhatsAppIcon';
+import { DishEditorialVisual } from './DishEditorialVisual';
 
 interface OrderItemEntry {
   item: MenuItem;
@@ -112,11 +113,16 @@ Por favor indíquenme el tiempo estimado de entrega y los datos para transferir.
                 key={item.id}
                 className="p-3.5 rounded-xl bg-[#0B1F33]/40 border border-white/5 flex gap-3 items-center justify-between"
               >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-14 h-14 rounded-lg object-cover border border-white/10 shrink-0"
-                />
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    referrerPolicy="no-referrer"
+                    className="w-14 h-14 rounded-lg object-cover border border-white/10 shrink-0"
+                  />
+                ) : (
+                  <DishEditorialVisual item={item} compact />
+                )}
 
                 <div className="flex-1 min-w-0 pr-2">
                   <h4 className="text-xs font-bold text-[#F5EBDD] truncate">

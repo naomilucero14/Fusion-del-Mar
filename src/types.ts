@@ -8,7 +8,7 @@ export interface MenuItem {
   serves: string;
   price: number;
   highlight?: string;
-  image: string;
+  image?: string;
   tags: string[];
   options?: string[];
 }

@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Plus, Check, Users, Utensils, Sparkles, ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import { MenuItem } from '../types';
 import { MENU_ITEMS, formatPriceCOP } from '../data/brandData';
+import { DishEditorialVisual } from './DishEditorialVisual';
 
 const normalizeText = (value: string): string =>
   value
@@ -130,7 +131,10 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
               />
               <input
                 id="digital-menu-search"
-                type="search"
+                type="text"
+                role="searchbox"
+                enterKeyHint="search"
+                autoComplete="off"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar plato por nombre (ej. seco, arroz, ceviche, caldo...)"
@@ -287,14 +291,18 @@ export const DigitalMenu: React.FC<DigitalMenuProps> = ({ onAddItem, addedItemId
               >
                 {/* Image & Tag Header */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#071524]">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <DishEditorialVisual item={item} />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
                   {/* Highlight badge */}
